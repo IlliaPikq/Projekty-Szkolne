@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="notatnik_mobilka.EdytorPage"
+             Title="Edytor">
+    
+    <VerticalStackLayout Padding="20">
+        <Button Text="Powrót" Clicked="Wroc" HorizontalOptions="Start" />
+        <Entry x:Name="NazwaNotatki" Placeholder="Nazwa pliku" />
+        <Editor x:Name="TrescNotatki" Placeholder="Treść notatki"
+                AutoSize="TextChanges" HeightRequest="200"/>
+        <Button Text="Zapisz" Clicked="OnZapiszClicked" />
+        <Label x:Name="Komunikat" Text="" TextColor="Red"/>
+    </VerticalStackLayout>
+</ContentPage>

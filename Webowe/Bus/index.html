@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Bus Seating Optimization</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .input-section {
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .input-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        input, textarea, button {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 100%;
+        }
+        
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            background-color: #45a049;
+        }
+        
+        .results-section {
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .bus-visualization {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .row {
+            display: flex;
+            width: 100%;
+            margin-bottom: 5px;
+        }
+        
+        .row-number {
+            width: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            background-color: #f0f0f0;
+            border-radius: 4px;
+        }
+        
+        .seats {
+            display: flex;
+            flex-grow: 1;
+            gap: 5px;
+        }
+        
+        .seat {
+            flex-grow: 1;
+            height: 40px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            background-color: #ddd;
+            position: relative;
+        }
+        
+        .happy-indicator {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: #FFD700;
+            border: 2px solid white;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: #333;
+        }
+        
+        .example-section {
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .example-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .example-card {
+            background-color: #f0f0f0;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .example-card:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+        
+        .happy-legend {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .happy-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: #FFD700;
+            border: 2px solid white;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+        
+        .output-text {
+            font-family: monospace;
+            white-space: pre-wrap;
+            background-color: #f0f0f0;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 15px;
+        }
+        
+        .tab-container {
+            margin-top: 15px;
+        }
+        
+        .tab-buttons {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+        
+        .tab-button {
+            padding: 8px 15px;
+            background-color: #f0f0f0;
+            border: 1px solid #ddd;
+            border-radius: 4px 4px 0 0;
+            cursor: pointer;
+        }
+        
+        .tab-button.active {
+            background-color: white;
+            border-bottom: 1px solid white;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 15px;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 0 0 4px 4px;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <h1>Family Bus Seating Optimization</h1>
+    
+    <div class="container">
+        <div class="input-section">
+            <h2>Input</h2>
+            <div class="input-group">
+                <label for="test-cases">Test Cases:</label>
+                <textarea id="test-cases" rows="10" placeholder="Enter test cases in the format:
+n r
+a1 a2 ... an
+..."></textarea>
+            </div>
+            <button id="solve-button">Solve</button>
+        </div>
+        
+        <div class="example-section">
+            <h2>Example Test Cases</h2>
+            <div class="example-list">
+                <div class="example-card" data-example="3 3
+2 3 1">Example 1: 3 families, 3 rows</div>
+                <div class="example-card" data-example="3 3
+2 2 2">Example 2: 3 families, 3 rows</div>
+                <div class="example-card" data-example="4 5
+1 1 2 2">Example 3: 4 families, 5 rows</div>
+                <div class="example-card" data-example="4 5
+3 1 1 3">Example 4: 4 families, 5 rows</div>
+            </div>
+        </div>
+        
+        <div class="results-section">
+            <h2>Results</h2>
+            <div id="results"></div>
+            
+            <div class="tab-container">
+                <div class="tab-buttons">
+                    <div class="tab-button active" data-tab="visualization">Visualization</div>
+                    <div class="tab-button" data-tab="output">Text Output</div>
+                </div>
+                <div class="tab-content active" id="visualization-tab">
+                    <div id="visualization"></div>
+                </div>
+                <div class="tab-content" id="output-tab">
+                    <div id="output" class="output-text"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tab switching
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.addEventListener('click', () => {
+                    document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    
+                    button.classList.add('active');
+                    document.getElementById(`${button.dataset.tab}-tab`).classList.add('active');
+                });
+            });
+            
+            // Example test cases
+            document.querySelectorAll('.example-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    document.getElementById('test-cases').value = card.dataset.example;
+                });
+            });
+            
+            // Solve button
+            document.getElementById('solve-button').addEventListener('click', solveTestCases);
+            
+            function solveTestCases() {
+                try {
+                    const input = document.getElementById('test-cases').value.trim();
+                    if (!input) {
+                        alert('Please enter test cases data.');
+                        return;
+                    }
+                    
+                    const lines = input.split('\n');
+                    let lineIndex = 0;
+                    
+                    let t = 1; // Default to 1 if not provided
+                    
+                    // Check if first line is the number of test cases
+                    if (lines.length > 2 && lines[0].trim().split(' ').length === 1) {
+                        t = parseInt(lines[0]);
+                        lineIndex++;
+                    }
+                    
+                    const results = [];
+                    const visualizations = [];
+                    
+                    for (let testCase = 0; testCase < t; testCase++) {
+                        if (lineIndex >= lines.length) break;
+                        
+                        const [n, r] = lines[lineIndex++].trim().split(' ').map(Number);
+                        if (lineIndex >= lines.length) break;
+                        
+                        const families = lines[lineIndex++].trim().split(' ').map(Number);
+                        
+                        if (families.length !== n) {
+                            alert(`Test case ${testCase + 1}: Expected ${n} families but got ${families.length}.`);
+                            return;
+                        }
+                        
+                        const result = solveSeatingProblem(n, r, families);
+                        results.push(result);
+                        visualizations.push(createVisualization(n, r, families, result.seatingPlan, result.happyPeople));
+                    }
+                    
+                    displayResults(results, visualizations);
+                } catch (error) {
+                    console.error(error);
+                    alert('Error processing input. Please check the format and try again.');
+                }
+            }
+            
+            function solveSeatingProblem(n, r, families) {
+                // Sort families by size in descending order
+                const sortedFamilies = [...families].map((size, idx) => ({ size, id: idx }))
+                    .sort((a, b) => b.size - a.size);
+                
+                // Initialize bus as empty rows (2 seats per row)
+                const bus = Array(r).fill().map(() => [null, null]);
+                const happyPeople = new Set(); // Track happy people
+                
+                // Strategy:
+                // 1. Place largest families first, filling rows with 2 members when possible
+                // 2. For single members, place them in empty rows when available
+                
+                // First pass: Place pairs of people from the same family
+                for (const family of sortedFamilies) {
+                    let remainingMembers = family.size;
+                    let memberIdx = 0;
+                    
+                    // Place pairs in rows
+                    while (remainingMembers >= 2) {
+                        // Find an empty row
+                        for (let i = 0; i < r; i++) {
+                            if (bus[i][0] === null && bus[i][1] === null) {
+                                // Place two family members together
+                                bus[i][0] = { familyId: family.id, memberId: memberIdx++ };
+                                bus[i][1] = { familyId: family.id, memberId: memberIdx++ };
+                                
+                                // Both are happy (sitting with family)
+                                happyPeople.add(`${family.id}_${memberIdx-2}`);
+                                happyPeople.add(`${family.id}_${memberIdx-1}`);
+                                
+                                remainingMembers -= 2;
+                                break;
+                            }
+                        }
+                        
+                        // If no empty row found, break
+                        if (remainingMembers === family.size) break;
+                    }
+                    
+                    // Store remaining members for second pass
+                    family.remainingMembers = remainingMembers;
+                }
+                
+                // Second pass: Handle remaining single members
+                for (const family of sortedFamilies) {
+                    if (family.remainingMembers === 0) continue;
+                    
+                    let memberIdx = family.size - family.remainingMembers;
+                    
+                    // First try: Place in empty rows (to make them happy)
+                    while (family.remainingMembers > 0) {
+                        let placed = false;
+                        
+                        // Look for an empty row
+                        for (let i = 0; i < r; i++) {
+                            if (bus[i][0] === null && bus[i][1] === null) {
+                                // Place one family member in an empty row
+                                bus[i][0] = { familyId: family.id, memberId: memberIdx++ };
+                                
+                                // They're happy (alone in row)
+                                happyPeople.add(`${family.id}_${memberIdx-1}`);
+                                
+                                family.remainingMembers--;
+                                placed = true;
+                                break;
+                            }
+                        }
+                        
+                        if (!placed) break; // No more empty rows
+                    }
+                    
+                    // Second try: Place in half-filled rows where available
+                    while (family.remainingMembers > 0) {
+                        let placed = false;
+                        
+                        // Try to place with same family
+                        for (let i = 0; i < r; i++) {
+                            if ((bus[i][0] !== null && bus[i][1] === null && bus[i][0].familyId === family.id) ||
+                                (bus[i][0] === null && bus[i][1] !== null && bus[i][1].familyId === family.id)) {
+                                
+                                const seatIdx = bus[i][0] === null ? 0 : 1;
+                                bus[i][seatIdx] = { familyId: family.id, memberId: memberIdx++ };
+                                
+                                // Both are happy (sitting with family)
+                                happyPeople.add(`${family.id}_${memberIdx-1}`);
+                                
+                                // The other person is also happy
+                                const otherSeatIdx = seatIdx === 0 ? 1 : 0;
+                                happyPeople.add(`${bus[i][otherSeatIdx].familyId}_${bus[i][otherSeatIdx].memberId}`);
+                                
+                                family.remainingMembers--;
+                                placed = true;
+                                break;
+                            }
+                        }
+                        
+                        if (placed) continue;
+                        
+                        // Otherwise place in any half-filled row
+                        for (let i = 0; i < r; i++) {
+                            if ((bus[i][0] !== null && bus[i][1] === null) ||
+                                (bus[i][0] === null && bus[i][1] !== null)) {
+                                
+                                const seatIdx = bus[i][0] === null ? 0 : 1;
+                                bus[i][seatIdx] = { familyId: family.id, memberId: memberIdx++ };
+                                
+                                family.remainingMembers--;
+                                placed = true;
+                                break;
+                            }
+                        }
+                        
+                        if (!placed) {
+                            console.error("Unable to place all passengers!");
+                            break;
+                        }
+                    }
+                }
+                
+                // Calculate maximum happy people
+                return {
+                    maxHappyPeople: happyPeople.size,
+                    seatingPlan: bus,
+                    happyPeople: happyPeople
+                };
+            }
+            
+            function createVisualization(n, r, families, seatingPlan, happyPeople) {
+                const container = document.createElement('div');
+                container.classList.add('visualization-container');
+                
+                // Create color map for families
+                const colors = [
+                    '#4285F4', '#EA4335', '#FBBC05', '#34A853', 
+                    '#FF6D01', '#46BDC6', '#9C27B0', '#795548',
+                    '#607D8B', '#3F51B5', '#00BCD4', '#009688',
+                    '#8BC34A', '#CDDC39', '#FFC107', '#FF9800',
+                    '#FF5722', '#E91E63', '#9E9E9E', '#000000'
+                ];
+                
+                const familyColors = {};
+                for (let i = 0; i < n; i++) {
+                    familyColors[i] = colors[i % colors.length];
+                }
+                
+                // Family info
+                const familyInfo = document.createElement('div');
+                familyInfo.innerHTML = `<h3>Test Case: ${n} families, ${r} rows</h3>
+                <p>Families: ${families.map((size, idx) => `Family ${idx+1} (${size} members)`).join(', ')}</p>
+                <p>Maximum happy people: ${happyPeople.size}</p>`;
+                container.appendChild(familyInfo);
+                
+                // Bus visualization
+                const busVisualization = document.createElement('div');
+                busVisualization.classList.add('bus-visualization');
+                
+                // Create row elements
+                for (let i = 0; i < r; i++) {
+                    const row = document.createElement('div');
+                    row.classList.add('row');
+                    
+                    // Row number
+                    const rowNumber = document.createElement('div');
+                    rowNumber.classList.add('row-number');
+                    rowNumber.textContent = (i + 1);
+                    row.appendChild(rowNumber);
+                    
+                    // Seats
+                    const seats = document.createElement('div');
+                    seats.classList.add('seats');
+                    
+                    for (let j = 0; j < 2; j++) {
+                        const seat = document.createElement('div');
+                        seat.classList.add('seat');
+                        
+                        const passenger = seatingPlan[i][j];
+                        if (passenger) {
+                            const familyId = passenger.familyId;
+                            seat.textContent = `F${familyId+1}`;
+                            seat.style.backgroundColor = familyColors[familyId];
+                            
+                            // Check if happy
+                            if (happyPeople.has(`${familyId}_${passenger.memberId}`)) {
+                                const happyIndicator = document.createElement('div');
+                                happyIndicator.classList.add('happy-indicator');
+                                happyIndicator.textContent = '😊';
+                                seat.appendChild(happyIndicator);
+                            }
+                        } else {
+                            seat.textContent = 'Empty';
+                        }
+                        
+                        seats.appendChild(seat);
+                    }
+                    
+                    row.appendChild(seats);
+                    busVisualization.appendChild(row);
+                }
+                
+                container.appendChild(busVisualization);
+                
+                // Legend
+                const legend = document.createElement('div');
+                legend.classList.add('legend');
+                
+                // Family colors
+                for (let i = 0; i < n; i++) {
+                    const legendItem = document.createElement('div');
+                    legendItem.classList.add('legend-item');
+                    
+                    const legendColor = document.createElement('div');
+                    legendColor.classList.add('legend-color');
+                    legendColor.style.backgroundColor = familyColors[i];
+                    
+                    const legendText = document.createElement('span');
+                    legendText.textContent = `Family ${i+1}`;
+                    
+                    legendItem.appendChild(legendColor);
+                    legendItem.appendChild(legendText);
+                    legend.appendChild(legendItem);
+                }
+                
+                // Happy indicator
+                const happyLegend = document.createElement('div');
+                happyLegend.classList.add('happy-legend');
+                
+                const happyDot = document.createElement('div');
+                happyDot.textContent = '😊';
+                happyDot.style.fontSize = '16px';
+                
+                const happyText = document.createElement('span');
+                happyText.textContent = 'Happy person';
+                
+                happyLegend.appendChild(happyDot);
+                happyLegend.appendChild(happyText);
+                legend.appendChild(happyLegend);
+                
+                container.appendChild(legend);
+                
+                return container;
+            }
+            
+            function displayResults(results, visualizations) {
+                const resultsDiv = document.getElementById('results');
+                const outputDiv = document.getElementById('output');
+                const visualizationDiv = document.getElementById('visualization');
+                
+                // Clear previous results
+                resultsDiv.innerHTML = '';
+                outputDiv.innerHTML = '';
+                visualizationDiv.innerHTML = '';
+                
+                // Summary text
+                let summary = `Solved ${results.length} test case(s):\n`;
+                for (let i = 0; i < results.length; i++) {
+                    summary += `Test case ${i+1}: ${results[i].maxHappyPeople} happy people\n`;
+                }
+                
+                // Display results
+                resultsDiv.innerHTML = `<h3>Summary</h3><p>${results.length} test cases solved</p>`;
+                outputDiv.textContent = summary;
+                
+                // Add visualizations
+                visualizations.forEach(viz => {
+                    visualizationDiv.appendChild(viz);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

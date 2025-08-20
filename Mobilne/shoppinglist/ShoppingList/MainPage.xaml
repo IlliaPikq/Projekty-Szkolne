@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShoppingList.MainPage">
+
+    <ContentPage.Resources>
+        <!-- Define shared grid column definitions -->
+        <ResourceDictionary>
+            <Grid x:Key="ItemGrid">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="0.25*" />
+                    <ColumnDefinition Width="0.25*" />
+                    <ColumnDefinition Width="0.25*" />
+                    <ColumnDefinition Width="0.25*" />
+                </Grid.ColumnDefinitions>
+            </Grid>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30,0" Spacing="25">
+
+            <!-- Input section -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="0.25*" />
+                    <ColumnDefinition Width="0.5*" />
+                    <ColumnDefinition Width="0.25*" />
+                </Grid.ColumnDefinitions>
+
+                <Label Text="Nazwa" VerticalOptions="Center" HorizontalOptions="Center" Grid.Column="0"/>
+                <Entry x:Name="nameEntry" Grid.Column="1" VerticalOptions="Center" HorizontalOptions="Center"/>
+                <Label Text="Liczba" VerticalOptions="Center" HorizontalOptions="Center" Grid.Column="2"/>
+                <Entry x:Name="quantityEntry" Keyboard="Numeric" Grid.Column="3" VerticalOptions="Center" HorizontalOptions="Center"/>
+            </Grid>
+
+            <!-- Add Button -->
+            <Button
+                Text="Dodaj do listy"
+                x:Name="addButton"
+                Clicked="OnAddButtonClicked"
+                HorizontalOptions="Center"/>
+
+            <!-- ListView for displaying shopping items -->
+            <ListView x:Name="shoppingListView">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <!-- Use shared grid definition -->
+                            <ContentView Grid.Row="0">
+                                <ContentView.Content>
+                                    <Grid Style="{StaticResource ItemGrid}">
+                                        <Label Text="{Binding Name}" VerticalOptions="Center" HorizontalOptions="Center" Grid.Column="0"/>
+
+                                        <Button Text="-"
+                                                Clicked="OnDecreaseClicked"
+                                                HorizontalOptions="Center"
+                                                VerticalOptions="Center"
+                                                Grid.Column="1"/>
+
+                                        <Label Text="{Binding Quantity}" VerticalOptions="Center" HorizontalOptions="Center" Grid.Column="2"/>
+
+                                        <Button Text="+"
+                                                Clicked="OnIncreaseClicked"
+                                                HorizontalOptions="Center"
+                                                VerticalOptions="Center"
+                                                Grid.Column="3"/>
+                                    </Grid>
+                                </ContentView.Content>
+                            </ContentView>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="notatnik_mobilka.ListaPlikowPage"
+             Title="Lista plików">
+    <VerticalStackLayout Padding="20">
+        <Button Text="Powrót" Clicked="Wroc" HorizontalOptions="Start" />
+        <Label Text="Lista plików" FontSize="24" HorizontalOptions="Center"/>
+        <ScrollView>
+            <VerticalStackLayout x:Name="ListaPlikow"></VerticalStackLayout>
+        </ScrollView>
+    </VerticalStackLayout>
+</ContentPage>

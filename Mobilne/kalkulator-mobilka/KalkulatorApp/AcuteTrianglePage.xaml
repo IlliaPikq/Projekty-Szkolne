@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="KalkulatorApp.AcuteTrianglePage">
+
+    <VerticalStackLayout Spacing="25" Padding="30">
+        <Label Text="Podaj ramię i kąt trójkąta ostrokątnego" />
+        <Entry x:Name="sideAEntry" Placeholder="Ramię A" Keyboard="Numeric"/>
+        <Entry x:Name="sideBEntry" Placeholder="Ramię B" Keyboard="Numeric"/>
+        <Entry x:Name="angleCEntry" Placeholder="Kąt C (w stopniach)" Keyboard="Numeric"/>
+        <Button Text="Oblicz" Clicked="OnCalculateClicked"/>
+        <Label x:Name="resultLabel" Text="" />
+        <Button Text="Powrót" Clicked="OnBackClicked"/>
+    </VerticalStackLayout>
+</ContentPage>
+

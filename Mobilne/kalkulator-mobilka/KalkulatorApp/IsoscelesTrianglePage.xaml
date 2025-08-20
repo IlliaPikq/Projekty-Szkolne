@@ -1,0 +1,14 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="KalkulatorApp.IsoscelesTrianglePage">
+
+    <VerticalStackLayout Spacing="25" Padding="30">
+        <Label Text="Podaj długość ramienia i podstawy trójkąta równoramiennego" />
+        <Entry x:Name="sideEntry" Placeholder="Ramię" Keyboard="Numeric"/>
+        <Entry x:Name="baseEntry" Placeholder="Podstawa" Keyboard="Numeric"/>
+        <Button Text="Oblicz" Clicked="OnCalculateClicked"/>
+        <Label x:Name="resultLabel" Text="" />
+        <Button Text="Powrót" Clicked="OnBackClicked"/>
+    </VerticalStackLayout>
+</ContentPage>
+

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1em;
+        }
+ 
+        .screen {
+            display: grid;
+            grid-template-columns: repeat(3, 100px);
+            grid-template-rows: repeat(5, 100px);
+            gap: 5px;
+            border: 2px solid blue;
+        }
+    </style>
+</head>
+<body>
+ 
+    <script defer>
+        function algo(sm, lg) {
+            let screensCount = Math.ceil(lg / 2)
+            let spaceLeft = screensCount * 15 - lg * 2 - sm
+            while(spaceLeft < 0) {
+                screensCount++
+                spaceLeft+=15
+            }
+            return screensCount
+        }
+ 
+        let sm  = 12
+        let lg  = 9
+ 
+        let smIcons = sm
+        let lgIcons = lg
+ 
+        for (let i = 0; i < algo(sm, lg); i++) { // displaying screens
+            const screen = document.createElement("div")
+            screen.className = "screen"
+ 
+            let spaceLeft = 15;
+            let lgUsed = 0
+            while(lgIcons > 0 && lgUsed < 2) { // displaying largeIcons 4x4
+                const lgIcon = document.createElement('span')
+                lgIcon.style.backgroundColor = "red"
+                if(lgUsed == 1) {
+                    lgIcon.style.gridColumn = "1 / span 2"
+                    lgIcon.style.gridRow = "1 / span 2"
+                } else {
+                    lgIcon.style.gridColumn = "1 / span 2"
+                    lgIcon.style.gridRow = "3 / span 2"
+                }
+                screen.append(lgIcon)
+ 
+                lgUsed++
+                lgIcons--
+                spaceLeft-=4
+            }
+ 
+            while(smIcons > 0 && spaceLeft > 0) { // displaying small icons 1x1
+                const smIcon = document.createElement("span")
+                smIcon.style.backgroundColor = "green"
+                screen.append(smIcon)
+ 
+                smIcons--
+                spaceLeft--
+            }
+ 
+            while(spaceLeft > 0) { // filling screen with empty icons
+                const fillerIcon = document.createElement("span")
+                screen.append(fillerIcon)
+                fillerIcon.style.backgroundColor = "lime"
+                spaceLeft--
+            }
+            document.body.append(screen)
+        }
+    </script>
+</body>
+</html>

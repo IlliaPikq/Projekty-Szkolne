@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="KalkulatorApp.TrianglesPage">
+
+    <VerticalStackLayout Spacing="25" Padding="30">
+        <Button Text="Równoboczny" Clicked="OnEquilateralClicked"/>
+        <Button Text="Równoramienny" Clicked="OnIsoscelesClicked"/>
+        <Button Text="Prostokątny" Clicked="OnRightAngledClicked"/>
+        <Button Text="Ostry" Clicked="OnAcuteClicked"/>
+        <Button Text="Podstawowy" Clicked="OnBasicClicked"/>
+        <Button Text="Powrót" Clicked="OnBackClicked"/>
+    </VerticalStackLayout>
+</ContentPage>
